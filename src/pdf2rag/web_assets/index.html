@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdf2RAG · Belge çıkarımı</title>
+<link rel="stylesheet" href="/assets/app.css">
+<script defer src="/assets/app.js"></script>
+<script defer src="/assets/review.js"></script>
+</head>
+<body>
+<main>
+<header><div class="brand">pdf<span>2</span>RAG</div><div class="local">Yerel çalışma alanı</div></header>
+<nav class="tabs" aria-label="Çalışma alanı"><a href="#upload-panel">Yükleme</a><a href="#review-panel">İnceleme</a></nav>
+<section id="upload-panel">
+<div class="intro"><h1>Belge çıkarımı</h1><p>PDF’leri sıraya alın ve her belge için kaynak izli çıktı alın.</p></div>
+<div class="layout">
+<form id="upload" class="panel" method="post">
+<h2>Yeni iş</h2>
+<div id="key-field"><label for="key">NVIDIA API anahtarı</label>
+<input id="key" name="api_key" type="password" autocomplete="off" required>
+</div>
+<label for="source">Dosya kaynağı</label>
+<select id="source"><option value="local">Bu bilgisayar</option><option value="drive">Google Drive</option></select>
+<div id="local-source">
+<label for="pdfs">PDF belgeleri</label>
+<label class="drop" for="pdfs"><strong>PDF seçin veya buraya bırakın</strong><span>En fazla 16 dosya · Toplam 4 GiB</span></label>
+<input id="pdfs" class="file" name="pdfs" type="file" accept=".pdf,application/pdf" multiple required>
+<ol id="selection" class="selection"></ol>
+</div>
+<div id="drive-source" hidden>
+<label for="drive-links">Drive PDF bağlantıları</label>
+<textarea id="drive-links" rows="3" placeholder="Her satıra bir Drive dosya bağlantısı" spellcheck="false"></textarea>
+<button class="secondary" id="drive-connect" type="button">Google hesabına bağlan</button>
+<p id="drive-status" role="status"></p>
+<div id="drive-files" class="drive-files" hidden></div>
+<button id="drive-more" class="secondary" type="button" hidden>Daha fazla PDF göster</button>
+<div id="drive-selection" hidden>
+<p id="drive-selection-count" role="status"></p>
+<ol id="drive-selection-list" class="selection"></ol>
+<button id="drive-clear" class="secondary" type="button">Drive dosya seçimini temizle</button>
+</div>
+<details id="drive-configuration"><summary>Google bağlantı ayarları</summary>
+<label for="drive-client">Google OAuth istemci kimliği</label>
+<input id="drive-client" autocomplete="off" placeholder="….apps.googleusercontent.com">
+<label for="drive-token">Geçici Google erişim belirteci</label>
+<input id="drive-token" type="password" autocomplete="off">
+</details>
+</div>
+<div class="settings">
+<div><label for="dpi">Render DPI</label><input id="dpi" name="dpi" type="number" value="150" min="72" max="600" required></div>
+<div><label for="batch">Bölüm başına sayfa</label><input id="batch" name="batch_pages" type="number" value="20" min="1" max="100" required></div>
+</div>
+<p class="notice">Seçili PDF’lerin sayfa görselleri NVIDIA’ya gönderilir. Hassas kişisel verileri yüklemeden önce ayıklayın.</p>
+<label class="check"><input id="refine" type="checkbox" checked> Nemotron ile otomatik temiz Markdown hazırla</label>
+<p class="notice">Kaynağıyla eşleşen düzeltmeler uygulanır. Belirsiz öneriler incelemeye kalır.</p>
+<button type="submit">Kuyruğa ekle</button>
+<p id="error" role="alert"></p>
+</form>
+<section class="panel queue" aria-labelledby="queue-heading"><h2 id="queue-heading">İş kuyruğu</h2>
+<p id="empty">Henüz sırada belge yok.</p><div id="jobs" aria-live="polite"></div>
+</section>
+</div>
+</section>
+<section id="review-panel" hidden>
+<div class="intro"><h1>İnceleme</h1></div>
+<div class="panel">
+<label for="review-doc">Belge</label><select id="review-doc"></select>
+<label for="review-pages">Sayfa</label><select id="review-pages"></select>
+<p id="review-notice" role="status"></p>
+<div id="review-work" class="layout" hidden>
+<div><h2>Kaynak görüntü</h2><div id="review-images"></div></div>
+<div><label for="review-text">Sayfa Markdown’u</label>
+<textarea id="review-text" rows="18" spellcheck="false"></textarea>
+<div id="review-issues"></div>
+<details id="review-history"><summary>Değişiklik geçmişi</summary><div id="review-versions"></div></details>
+<label class="check"><input id="review-blank" type="checkbox"> Kaynak sayfanın boş olduğunu doğruladım</label>
+<button id="review-save" type="button">Onayla ve sıradakine geç</button></div>
+</div>
+<div class="review-actions"><button id="review-final" type="button">Son dosyaları oluştur</button><div class="links"><a id="review-clean" class="primary-download" hidden>Temiz Markdown indir</a></div><div id="review-verified-downloads" class="links"></div><div id="review-downloads" class="links"></div></div>
+</div>
+</section>
+</main>
+</body>
+</html>
